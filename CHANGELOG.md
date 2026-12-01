@@ -3,10 +3,29 @@
 All notable hardware changes to LinHT are documented in this file. The project
 uses board revisions instead of semantic versioning.
 
-## [Unreleased] - Revision C
+## [Unreleased] - Revision D
 
-Current `main`; board date 2026-07-10. This revision applies corrections found
-while testing Revision B.
+Current `main`; board date 2026-12-01. Work in progress.
+
+### Changed
+
+- C67 in the PA output network changed from 3 pF to 4.7 pF
+  (GJM1555C1H4R7BB01D) to move the match towards the 70 cm band.
+- Ground islands under the charger switch nodes to reduce the charger noise.
+- Exposed gold-plated ground strip on the chassis side along the top and side
+  edges and under the SMA flange, with stitching vias, for more contact to the
+  chassis.
+- USB-C connector shield connected to ground (its pads had no net).
+- UPDI test points labelled GND, 3V3, TXD and RXD on the silkscreen.
+- D6 not populated.
+- 3D models for the SMA connector and the volume/ON-OFF potentiometer, and
+  realistic colours of the SoM, battery connector, 2.5 mm jack and GNSS models.
+
+## [Rev C] - 2026-07-14
+
+Tagged `revC`; board date 2026-07-14. Works and can be manufactured. Known
+limitations: noise from the battery charger, and the PA output match loses some
+power at the low end of the 70 cm band.
 
 ### Changed
 
@@ -48,6 +67,7 @@ while testing Revision B.
 - Validated Linux boot, USB development access, display integration, and the
   initial SDR and DSP architecture.
 
-[Unreleased]: https://github.com/M17-Project/LinHT-hw/compare/revB...HEAD
+[Unreleased]: https://github.com/M17-Project/LinHT-hw/compare/revC...HEAD
+[Rev C]: https://github.com/M17-Project/LinHT-hw/releases/tag/revC
 [Rev B]: https://github.com/M17-Project/LinHT-hw/releases/tag/revB
 [Rev A]: https://github.com/M17-Project/LinHT-hw/releases/tag/revA
