@@ -12771,7 +12771,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_RX"
+		(property "Value" "RXD"
 			(at 113.284 148.844 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16827,7 +16827,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_GND"
+		(property "Value" "GND"
 			(at 113.284 143.764 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18268,7 +18268,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_VCC"
+		(property "Value" "3V3"
 			(at 113.284 136.144 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18605,7 +18605,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_TX"
+		(property "Value" "TXD"
 			(at 113.284 146.304 90)
 			(show_name no)
 			(do_not_autoplace no)
