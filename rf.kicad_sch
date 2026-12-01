@@ -21888,7 +21888,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "3p"
+		(property "Value" "4p7"
 			(at 191.262 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21932,7 +21932,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C88891"
+		(property "LCSC" "C161327"
 			(at 187.96 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -21943,7 +21943,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H3R0BB01D"
+		(property "MP" "GJM1555C1H4R7BB01D"
 			(at 187.96 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -21954,7 +21954,7 @@
 				)
 			)
 		)
-		(property "PN" "81-GJM1555C1H3R0BB01"
+		(property "PN" "81-GJM1555C1H4R7BB01"
 			(at 187.96 82.55 0)
 			(hide yes)
 			(show_name no)
