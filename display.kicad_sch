@@ -3393,8 +3393,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "55af0946-72e3-48ac-a049-5e3d378b7781")
 		(property "Reference" "D6"
