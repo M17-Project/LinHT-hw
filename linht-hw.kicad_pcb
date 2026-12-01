@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "LinHT")
-		(date "2026-07-10")
-		(rev "C")
+		(date "2026-12-01")
+		(rev "D")
 		(company "M17 Foundation")
 		(comment 1 "Linux-based SDR Handheld Transceiver")
 		(comment 2 "Vlastimil OK5VAS, Wojciech SP5WWP, Andy OE3ANC")

@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "LinHT - Linux-based SDR handheld transceiver")
-		(date "2026-07-10")
-		(rev "C")
+		(date "2026-12-01")
+		(rev "D")
 		(company "M17 Foundation")
 		(comment 1 "Author: Wojciech SP5WWP")
 	)
