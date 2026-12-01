@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.4,
-          "height": 2.2,
-          "width": 1.2
+          "drill": 0.3,
+          "height": 0.61,
+          "width": 0.61
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -60,10 +60,10 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.3,
+          "min_clearance": 0.5,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
-          "pad_connection": 1,
+          "min_thickness": 0.17,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -253,7 +256,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "C"
+      "sch_revision": "D"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -483,6 +486,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -565,7 +569,7 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
       "/Connectors/USB_DN": [
         "USB"
@@ -610,24 +614,6 @@
         "RF"
       ],
       "Net-(IC1-RFI)": [
-        "RF"
-      ],
-      "Net-(IC1-RFO_P)": [
-        "RF"
-      ],
-      "Net-(U1-USB1_DN)": [
-        "USB"
-      ],
-      "Net-(U1-USB1_DP)": [
-        "USB"
-      ],
-      "Net-(U2-RF_IN)": [
-        "RF"
-      ],
-      "Net-(U2-RF_OUT_1)": [
-        "RF"
-      ],
-      "Net-(U2-RF_OUT_2)": [
         "RF"
       ],
       "Net-(U9-RF1)": [
@@ -897,7 +883,7 @@
         "uuid": "73efc1fc-21f6-4aef-9f73-508fe18fa32e"
       }
     ],
-    "used_designators": "TP17-22,#FLG4",
+    "used_designators": "#FLG4,TP17-22",
     "variants": []
   },
   "sheets": [
