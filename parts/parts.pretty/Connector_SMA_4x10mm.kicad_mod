@@ -212,4 +212,15 @@
 		(uuid "f95e716f-1f15-4a03-b50c-54d6f9b32a3b")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/parts/parts.3dshapes/Connector_SMA_4x10mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

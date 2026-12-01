@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "LinHT - Linux-based SDR handheld transceiver")
-		(date "2026-07-14")
-		(rev "C")
+		(date "2026-12-01")
+		(rev "D")
 		(company "M17 Foundation")
 		(comment 1 "Author: Wojciech SP5WWP, Andy OE3ANC, Vlastimil OK5VAS")
 	)
@@ -12771,7 +12771,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_RX"
+		(property "Value" "RXD"
 			(at 113.284 148.844 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16827,7 +16827,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_GND"
+		(property "Value" "GND"
 			(at 113.284 143.764 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18268,7 +18268,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_VCC"
+		(property "Value" "3V3"
 			(at 113.284 136.144 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18605,7 +18605,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "UPDI_TX"
+		(property "Value" "TXD"
 			(at 113.284 146.304 90)
 			(show_name no)
 			(do_not_autoplace no)

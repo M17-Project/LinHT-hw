@@ -1,0 +1,106 @@
+(footprint "Tab"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "A symbol representing annotation for tab placement")
+	(property "Reference" "REF**"
+		(at -0.25 -2 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "4b0d90d9-4a87-4663-bf4c-5132f4fbc9d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Tab"
+		(at -3 -1 0)
+		(layer "Dwgs.User")
+		(uuid "9b2a1465-ad9b-4dd8-a14d-6d3c95db8ab1")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.2)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4958fca7-2e61-4d3c-a74b-d71b018dfbc4")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "05cee5cd-7cd5-407c-9c33-282209e9c459")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 0 0)
+		(end -3 0)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "a3568918-8772-491f-8a19-c996a0bd0c7a")
+	)
+	(fp_line
+		(start 0 0)
+		(end -1 -1)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "a699de32-8ce9-4a00-ab6d-e5a65caf46bc")
+	)
+	(fp_line
+		(start 0 0)
+		(end -1 1)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "0195d6f2-2771-4816-bad3-be1baaf7206e")
+	)
+	(fp_line
+		(start 0 1)
+		(end 0 -1)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "2236fcf9-85dc-4d87-8820-4067c85b9a01")
+	)
+	(fp_text user "KIKIT: width: 3mm"
+		(at -5.5 0 90)
+		(layer "Dwgs.User")
+		(uuid "810d02df-e03f-4e90-aebf-49690f095aa5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
