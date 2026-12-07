@@ -47,6 +47,7 @@ fabrication: $(TEMPLATE_BUILD_DIR)/panel/$(BOARD)_panel.kicad_pcb $(BOARD).kicad
 	kicad-cli sch export pdf -b -n -o $(TEMPLATE_FAB_DIR)/$(BOARD)_schematic_bw.pdf $(word 2,$^)
 	kicad-cli sch export python-bom $(word 2,$^) -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.xml
 	xsltproc -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.csv present/bom2grouped_csv_jlcpcb.xsl $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.xml
+	kicad-cli sch export bom $(word 2,$^) --fields "Reference,Value,Footprint,QUANTITY,PN,LCSC" --labels "Refs,Value,Footprint,Qty,PN,LCSC" --group-by "Value,Footprint,PN,LCSC" --field-delimiter "	" --string-delimiter "" --ref-delimiter " " -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.txt
 	#
 	kicad-cli pcb export pos $< --side both --format csv --units mm -o $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.csv
 	kicad-cli pcb export pos $< --side both --format ascii --units mm -o $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.txt
