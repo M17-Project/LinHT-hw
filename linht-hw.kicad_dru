@@ -21,3 +21,10 @@
 	(constraint zone_connection thermal_reliefs)
 	(constraint thermal_relief_gap (min 0.2mm))
 	(constraint thermal_spoke_width (opt 0.2mm)))
+
+# Zones 0.4 mm from the board edge: the edges of the panel are V-cuts, and
+# JLCPCB needs copper >= 0.4 mm from the centre line of a V-cut (copper at
+# 0.2 mm is exposed or torn by the V-cut blade).
+(rule "Zones: 0.4 mm from the board edge"
+	(condition "A.Type == 'Zone'")
+	(constraint edge_clearance (min 0.4mm)))

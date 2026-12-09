@@ -1,9 +1,16 @@
-.PHONY: all clean side-fabrication
+.PHONY: all fab side-fab extra web clean
 
 BOARD = linht-hw
-SIDE_BOARD = side-pcb/side-pcb
+SIDE_DIR = side-pcb
 
-FABHOUSES = jlcpcb pcbway
+# Fabrication files: kicad-fab (kicad-builder image). It runs ERC, DRC, the BOM
+# checks and the JLCPCB panel checks, and it puts the V-cuts of the panel into
+# the outline Gerber (JLCPCB reads V-cuts only from the outline).
+# Settings: kicad-fab.toml, panel.json.
+# kicad-fab gives exit code 1 when a check fails; the files then contain
+# DO-NOT-ORDER.txt.
+KICAD_FAB ?= kicad-fab
+FAB_OUT := build/fab
 
 # Markdown processing
 MARKDOWN_SRC := $(wildcard *.md)
@@ -11,7 +18,7 @@ MARKDOWN_HTML := $(patsubst %.md, build/%.html, $(MARKDOWN_SRC))
 MARKDOWN_EXT  := tables fenced_code codehilite attr_list def_list admonition toc
 MARKDOWN_ARGS := $(foreach e,$(MARKDOWN_EXT),-x $(e))
 
-# Copy templates
+# Web page
 TEMPLATE_SRC_DIR := present/template
 TEMPLATE_BUILD_DIR := build
 TEMPLATE_OUTPUT_DIR := build/web
@@ -28,39 +35,44 @@ RENDER_ARGS := --preset follow_pcb_editor --background transparent --quality hig
 
 STATIC_DIRS := $(shell find present/template -mindepth 1 -maxdepth 1 -type d)
 
-GERBER_ZIPS = $(foreach fab,$(FABHOUSES),$(TEMPLATE_FAB_DIR)/gerbers_$(fab).zip)
+# The web page renders the board itself (follow_pcb_editor preset): kicad-fab
+# skips its board renders.
+all: fab side-fab extra render web
+	@if [ -e build/fab-failed ]; then echo "kicad-fab: a check failed (see build/fab/manifest.json): DO NOT ORDER"; exit 1; fi
 
-all: render models fabrication side-fabrication web
-
-side-fabrication: $(TEMPLATE_FAB_DIR)/side-pcb_gerbers.zip
-
-$(TEMPLATE_FAB_DIR)/side-pcb_gerbers.zip: $(SIDE_BOARD).kicad_pcb
+fab:
+	@rm -f build/fab-failed
+	$(KICAD_FAB) build --skip render --out $(FAB_OUT) . || { mkdir -p build; touch build/fab-failed; }
 	@mkdir -p $(TEMPLATE_FAB_DIR)
-	kikit fab jlcpcb --no-drc $< $(TEMPLATE_BUILD_DIR)/fab_side-pcb
-	@cp $(TEMPLATE_BUILD_DIR)/fab_side-pcb/gerbers.zip $@
+	cp $(FAB_OUT)/panel/$(BOARD)_panel_gerbers.zip $(TEMPLATE_FAB_DIR)/gerbers_jlcpcb.zip
+	cp $(FAB_OUT)/panel/$(BOARD)_panel_pos_jlcpcb.csv $(FAB_OUT)/panel/$(BOARD)_panel_bom_jlcpcb.csv \
+		$(FAB_OUT)/panel/$(BOARD)_panel.png \
+		$(FAB_OUT)/fab/$(BOARD)_gerbers.zip $(FAB_OUT)/fab/$(BOARD)_pos_jlcpcb.csv \
+		$(FAB_OUT)/bom/$(BOARD)_bom_jlcpcb.csv $(FAB_OUT)/bom/$(BOARD)_bom_mouser.csv \
+		$(FAB_OUT)/bom/$(BOARD)_bom_alternates.csv $(FAB_OUT)/bom/$(BOARD)_bom_other.csv \
+		$(FAB_OUT)/$(BOARD)_schematic.pdf $(FAB_OUT)/README.md $(FAB_OUT)/manifest.json \
+		$(TEMPLATE_FAB_DIR)/
+	cp $(FAB_OUT)/$(BOARD).step.xz $(TEMPLATE_FAB_DIR)/$(BOARD)_model.step.xz
+	cp $(FAB_OUT)/$(BOARD)-*.zip $(TEMPLATE_FAB_DIR)/ 2>/dev/null || true
+	@if [ -e $(FAB_OUT)/fab/DO-NOT-ORDER.txt ]; then cp $(FAB_OUT)/fab/DO-NOT-ORDER.txt $(TEMPLATE_FAB_DIR)/; fi
 
-web: $(MARKDOWN_HTML) $(COPIED_J2) $(COPIED_JSON) $(RENDERED_HTML) build/web/CHANGELOG.html
-
-fabrication: $(TEMPLATE_BUILD_DIR)/panel/$(BOARD)_panel.kicad_pcb $(BOARD).kicad_sch $(GERBER_ZIPS)
+# Side buttons PCB: one bare board, no panel (no V-cuts). It stays on KiKit:
+# its pads are on the board edge by design, which the kicad-fab DRC rejects.
+side-fab: $(SIDE_DIR)/side-pcb.kicad_pcb
 	@mkdir -p $(TEMPLATE_FAB_DIR)
-	kicad-cli sch export pdf $(word 2,$^) -o $(TEMPLATE_FAB_DIR)/$(BOARD)_schematic.pdf
-	kicad-cli sch export pdf -b -n -o $(TEMPLATE_FAB_DIR)/$(BOARD)_schematic_bw.pdf $(word 2,$^)
-	kicad-cli sch export python-bom $(word 2,$^) -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.xml
-	xsltproc -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.csv present/bom2grouped_csv_jlcpcb.xsl $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.xml
-	kicad-cli sch export bom $(word 2,$^) --fields "Reference,Value,Footprint,QUANTITY,PN,LCSC" --labels "Refs,Value,Footprint,Qty,PN,LCSC" --group-by "Value,Footprint,PN,LCSC" --field-delimiter "	" --string-delimiter "" --ref-delimiter " " -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.txt
-	#
-	kicad-cli pcb export pos $< --side both --format csv --units mm -o $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.csv
-	kicad-cli pcb export pos $< --side both --format ascii --units mm -o $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.txt
-	sed -e '1 s/Ref/Designator/' -e '1 s/PosX/Mid X/' -e '1 s/PosY/Mid Y/' -e '1 s/Rot/Rotation/' -e '1 s/Side/Layer/' $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.csv > $(TEMPLATE_FAB_DIR)/$(BOARD)_pos_jlcpcb.csv
+	kikit fab jlcpcb --no-drc $< build/fab_side-pcb
+	cp build/fab_side-pcb/gerbers.zip $(TEMPLATE_FAB_DIR)/side-pcb_gerbers.zip
 
-models: $(BOARD).kicad_pcb
-	kicad-cli pcb export step --subst-models $< -o $(TEMPLATE_FAB_DIR)/$(BOARD)_model.step ; \
-		rc=$$?; if [ $$rc -ne 0 ] && [ $$rc -ne 2 ]; then exit $$rc; fi
-	kicad-cli pcb export vrml $< -o $(TEMPLATE_FAB_DIR)/$(BOARD)_model.vrml
+# Files that kicad-fab does not make: the ASCII BOM and positions for the
+# assembler, the black and white schematic, the VRML model for the web page.
+extra: fab $(BOARD).kicad_sch $(BOARD).kicad_pcb
+	@mkdir -p $(TEMPLATE_FAB_DIR)
+	kicad-cli sch export pdf -b -n -o $(TEMPLATE_FAB_DIR)/$(BOARD)_schematic_bw.pdf $(BOARD).kicad_sch
+	kicad-cli sch export bom $(BOARD).kicad_sch --fields "Reference,Value,Footprint,QUANTITY,PN,LCSC" --labels "Refs,Value,Footprint,Qty,PN,LCSC" --group-by "Value,Footprint,PN,LCSC" --field-delimiter "	" --string-delimiter "" --ref-delimiter " " -o $(TEMPLATE_FAB_DIR)/$(BOARD)_bom.txt
+	kicad-cli pcb export pos $(BOARD).kicad_pcb --side both --format ascii --units mm -o $(TEMPLATE_FAB_DIR)/$(BOARD)_pos.txt
+	kicad-cli pcb export vrml $(BOARD).kicad_pcb -o $(TEMPLATE_FAB_DIR)/$(BOARD)_model.vrml
 	@gzip -c $(TEMPLATE_FAB_DIR)/$(BOARD)_model.vrml > $(TEMPLATE_FAB_DIR)/$(BOARD)_model.vrml.gz
-	@xz -f $(TEMPLATE_FAB_DIR)/$(BOARD)_model.step
 	@xz -f $(TEMPLATE_FAB_DIR)/$(BOARD)_model.vrml
-	@touch $(TEMPLATE_FAB_DIR)
 
 render: $(BOARD).kicad_pcb
 	@mkdir -p $(TEMPLATE_RENDER_DIR)
@@ -68,14 +80,7 @@ render: $(BOARD).kicad_pcb
 	kicad-cli pcb render $(RENDER_ARGS) --side bottom -o $(TEMPLATE_RENDER_DIR)/$(BOARD)-back.png $^
 	kicad-cli pcb render $(RENDER_ARGS) --side top --rotate "315,0,315" -o $(TEMPLATE_RENDER_DIR)/$(BOARD)-preview.png $^
 
-$(TEMPLATE_FAB_DIR)/gerbers_%.zip: $(TEMPLATE_BUILD_DIR)/panel/$(BOARD)_panel.kicad_pcb
-	@mkdir -p $(TEMPLATE_FAB_DIR)
-	kikit fab $* --no-drc $< $(TEMPLATE_BUILD_DIR)/fab_$*
-	@cp $(TEMPLATE_BUILD_DIR)/fab_$*/gerbers.zip $@
-
-$(TEMPLATE_BUILD_DIR)/panel/$(BOARD)_panel.kicad_pcb: $(BOARD).kicad_pcb
-	@mkdir -p $(TEMPLATE_BUILD_DIR)/panel
-	kikit panelize -p ./panel.json $< $@
+web: $(MARKDOWN_HTML) $(COPIED_J2) $(COPIED_JSON) $(RENDERED_HTML) build/web/CHANGELOG.html
 
 # Build the README for the website, linking to the rendered changelog.
 build/README.html: README.md

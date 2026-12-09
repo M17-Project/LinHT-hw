@@ -5,10 +5,14 @@ jobs:
   build-web:
     runs-on: ubuntu-26.04
     container:
-      image: ghcr.io/slintak/kicad-builder:latest
+      # Pinned image: the same KiCad, KiKit and kicad-fab in every build.
+      image: ghcr.io/slintak/kicad-builder:10.0.8-1.0.5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # All tags: "git describe" gives the version of the fabrication files.
+          fetch-depth: 0
 
       - name: Check KiCad
         run: |
@@ -17,13 +21,19 @@ jobs:
           head -5 linht-hw.kicad_pcb
 
       - name: Build Everything
-        run: make
+        run: |
+          git config --global --add safe.directory '*'
+          make
 
+      # Also when a check fails: the files then contain DO-NOT-ORDER.txt.
       - name: Upload Fabrication Files
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: build-fabrication
-          path: build/web/files/
+          path: |
+            build/web/files/
+            build/fab/reports/
           if-no-files-found: error
 
       - name: Upload Web Files

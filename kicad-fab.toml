@@ -1,0 +1,18 @@
+# kicad-fab (kicad-builder) settings for this board.
+boards = 50
+
+[fields]
+# The Mouser number is in the field PN.
+mouser = ["PN", "Mouser Part Number", "Mouser"]
+
+[panel]
+file = "panel.json"
+vcut_layer = "User.Comments"
+designators = "unique"
+# The pads of J6 to J10 (side PCB) are 0.075 mm from the routed notch on the
+# right side, by design (Rev C was made so). This stays a warning.
+ignore = ["copper_edge"]
+
+[order]
+thickness = "1.0 mm"
+finish = "ENIG"
