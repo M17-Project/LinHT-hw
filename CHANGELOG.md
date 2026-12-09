@@ -22,6 +22,10 @@ Current `main`; board date 2026-12-01. Work in progress.
   maximum), because the gates are driven from 1.8 V.
 - Y1 uses a symbol of the ECS-TXO-20CSMV4 TCXO with pins 1 and 2 as GND
   (#70). The connections are unchanged.
+- Thermal relief with 0.2 mm spokes on the GND pads of small passives
+  (custom DRC rule `linht-hw.kicad_dru`) against tombstoning in reflow.
+  On the RF sheet only for the SX1255 decoupling capacitors C1, C5, C7, C9
+  and C10.
 - PCB stack-up in KiCad: εr 4.16 of the JLCPCB 2116 prepreg on the outer
   layers.
 - 3D models for the SMA connector and the volume/ON-OFF potentiometer, and

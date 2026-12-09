@@ -1,0 +1,23 @@
+(version 1)
+
+# Small passives (0402 R and C): thin spokes wherever a GND pad gets a
+# thermal relief, also when the relief is set on the pad itself. The zone
+# default (0.5 mm spokes, 0.5 mm gap) does not fit a 0402 pad.
+(rule "Small passives: thin GND spokes"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('Capacitor_SMD:C_0402_1005Metric') || A.memberOfFootprint('Resistor_SMD:R_0402_1005Metric'))")
+	(constraint thermal_relief_gap (min 0.2mm))
+	(constraint thermal_spoke_width (opt 0.2mm)))
+
+# Small passives: thermal relief on GND pads against tombstoning.
+# The other pad of these parts is on a 0.2 mm track; a solid GND pad heats
+# much slower in reflow and the part can stand up (C34, C35, C44 and C78
+# next to U10 were reworked on Rev C).
+# Not on the RF and GNSS sheets: RF shunt and decoupling capacitors keep
+# the ground connection that was measured (a single part there can still
+# get a relief on its pad). Not on the Power sheet: the converter bypass
+# loops stay short, and around U12 the spokes do not fit.
+(rule "Small passives: GND thermal relief"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('Capacitor_SMD:C_0402_1005Metric') || A.memberOfFootprint('Resistor_SMD:R_0402_1005Metric')) && !A.memberOfSheet('/RF/') && !A.memberOfSheet('/GNSS/') && !A.memberOfSheet('/Power/')")
+	(constraint zone_connection thermal_reliefs)
+	(constraint thermal_relief_gap (min 0.2mm))
+	(constraint thermal_spoke_width (opt 0.2mm)))
