@@ -28,7 +28,7 @@ Current `main`; board date 2026-12-01. Work in progress.
   and C10.
 - PCB stack-up in KiCad: εr 4.16 of the JLCPCB 2116 prepreg on the outer
   layers.
-- Fabrication files made by kicad-fab (kicad-builder 10.0.8-1.0.5, pinned in
+- Fabrication files made by kicad-fab (kicad-builder 10.0.8-1.0.6, pinned in
   CI) instead of `kikit fab`. The V-cuts of the JLCPCB panel are now in the
   outline Gerber: JLCPCB reads V-cuts only from the outline, and the Rev C
   panel (V-cuts in a separate CmtUser Gerber) came without V-cuts. The build
@@ -40,7 +40,8 @@ Current `main`; board date 2026-12-01. Work in progress.
   the panel edge.
 - Copper zones 0.4 mm from the board edge (custom DRC rule): JLCPCB needs
   copper >= 0.4 mm from a V-cut. The pad of H7 is 3.1 mm instead of 3.8 mm
-  (0.075 mm from the right V-cut before).
+  (0.075 mm from the right V-cut before). The via and track of D9 at J11
+  moved away from the bottom edge.
 - 3D models for the SMA connector and the volume/ON-OFF potentiometer, and
   realistic colours of the SoM, battery connector, 2.5 mm jack and GNSS models.
 

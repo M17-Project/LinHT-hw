@@ -8,8 +8,8 @@ on:
 
 jobs:
   release:
-    uses: slintak/kicad-builder/.github/workflows/release-board.yml@v1.0.5
+    uses: slintak/kicad-builder/.github/workflows/release-board.yml@v1.0.6
     with:
-      image: ghcr.io/slintak/kicad-builder:10.0.8-1.0.5
+      image: ghcr.io/slintak/kicad-builder:10.0.8-1.0.6
     permissions:
       contents: write
