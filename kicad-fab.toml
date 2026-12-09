@@ -14,5 +14,8 @@ designators = "unique"
 ignore = ["copper_edge"]
 
 [order]
+# JLCPCB 6 layer stackup of Rev C: 1 oz outer and inner copper, 2116 prepreg
+# on the outer layers (the code exists only with inner copper 1 oz).
+stackup = "JLC061011-2116"
 thickness = "1.0 mm"
 finish = "ENIG"

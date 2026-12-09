@@ -26,8 +26,12 @@ Current `main`; board date 2026-12-01. Work in progress.
   (custom DRC rule `linht-hw.kicad_dru`) against tombstoning in reflow.
   On the RF sheet only for the SX1255 decoupling capacitors C1, C5, C7, C9
   and C10.
-- PCB stack-up in KiCad: εr 4.16 of the JLCPCB 2116 prepreg on the outer
-  layers.
+- PCB stack-up in KiCad set to the JLCPCB stack-up JLC061011-2116 (as
+  ordered for Rev C): 1 oz copper on all layers (outer 0.035 mm, inner
+  0.03 mm), 2116 prepreg 0.109 mm (εr 4.16) on the outer layers, 0.1 mm
+  cores, 2 × 7628 prepreg 0.406 mm in the middle, 1.0 mm board, ENIG.
+  The old stack-up had 0.5 oz outer copper and other dielectric
+  thicknesses. The order README of kicad-fab names this stack-up.
 - Fabrication files made by kicad-fab (kicad-builder 10.0.8-1.0.6, pinned in
   CI) instead of `kikit fab`. The V-cuts of the JLCPCB panel are now in the
   outline Gerber: JLCPCB reads V-cuts only from the outline, and the Rev C
