@@ -64,8 +64,8 @@
 			(layer "dielectric 1"
 				(type "prepreg")
 				(thickness 0.1195)
-				(material "FR4")
-				(epsilon_r 4.45)
+				(material "FR4 2116")
+				(epsilon_r 4.16)
 				(loss_tangent 0.02)
 			)
 			(layer "In1.Cu"
@@ -108,8 +108,8 @@
 			(layer "dielectric 5"
 				(type "prepreg")
 				(thickness 0.1195)
-				(material "FR4")
-				(epsilon_r 4.45)
+				(material "FR4 2116")
+				(epsilon_r 4.16)
 				(loss_tangent 0.02)
 			)
 			(layer "B.Cu"
@@ -11881,7 +11881,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf"
+		(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-TXO-20CSMV4.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11893,7 +11893,7 @@
 				)
 			)
 		)
-		(property "Description" "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD"
+		(property "Description" "TCXO, clipped sine output, 1.7 to 3.6 V, 2.0x1.6 mm SMD; pins 1 and 2 GND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55906,7 +55906,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BSS138"
+		(property "Value" "DMG2302UK"
 			(at 0 -2.4 90)
 			(layer "B.Fab")
 			(uuid "5a303eb4-1fc9-4448-b214-0706f973c4a3")
@@ -55918,7 +55918,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2302UK.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55931,7 +55931,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "20V Vds, VGS(th) 1.0 V max, ESD protected gate, N-Channel MOSFET, SOT-23 (1 G, 2 S, 3 D)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55944,7 +55944,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C40912"
+		(property "LCSC" "C460977"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -55958,7 +55958,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "BSS138-7-F"
+		(property "MPN" "DMG2302UK-7"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -55972,7 +55972,7 @@
 				(justify mirror)
 			)
 		)
-		(property "PN" "621-BSS138-7-F"
+		(property "PN" "621-DMG2302UK-7"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -60241,7 +60241,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BSS138"
+		(property "Value" "DMG2302UK"
 			(at 0 -2.4 0)
 			(layer "B.Fab")
 			(uuid "34e37acd-a4af-44b4-8260-9616a556d0a0")
@@ -60253,7 +60253,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2302UK.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60266,7 +60266,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "20V Vds, VGS(th) 1.0 V max, ESD protected gate, N-Channel MOSFET, SOT-23 (1 G, 2 S, 3 D)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60279,7 +60279,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C40912"
+		(property "LCSC" "C460977"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -60293,7 +60293,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "BSS138-7-F"
+		(property "MPN" "DMG2302UK-7"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -60307,7 +60307,7 @@
 				(justify mirror)
 			)
 		)
-		(property "PN" "621-BSS138-7-F"
+		(property "PN" "621-DMG2302UK-7"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")

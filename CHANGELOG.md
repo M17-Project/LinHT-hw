@@ -18,6 +18,12 @@ Current `main`; board date 2026-12-01. Work in progress.
 - USB-C connector shield connected to ground (its pads had no net).
 - UPDI test points labelled GND, 3V3, TXD and RXD on the silkscreen.
 - D6 not populated.
+- Q2 and Q6 (PA enable) changed from BSS138 to DMG2302UK-7 (VGS(th) 1.0 V
+  maximum), because the gates are driven from 1.8 V.
+- Y1 uses a symbol of the ECS-TXO-20CSMV4 TCXO with pins 1 and 2 as GND
+  (#70). The connections are unchanged.
+- PCB stack-up in KiCad: εr 4.16 of the JLCPCB 2116 prepreg on the outer
+  layers.
 - 3D models for the SMA connector and the volume/ON-OFF potentiometer, and
   realistic colours of the SoM, battery connector, 2.5 mm jack and GNSS models.
 

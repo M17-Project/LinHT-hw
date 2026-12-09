@@ -1148,7 +1148,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Oscillator:ECS-2520MV-xxx-xx"
+		(symbol "parts:ECS-TXO-20CSMV4"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1165,7 +1165,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "ECS-2520MV-xxx-xx"
+			(property "Value" "ECS-TXO-20CSMV4"
 				(at 1.27 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1176,7 +1176,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm"
+			(property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"
 				(at 11.43 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1187,7 +1187,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf"
+			(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-TXO-20CSMV4.pdf"
 				(at -4.445 3.175 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1198,7 +1198,7 @@
 					)
 				)
 			)
-			(property "Description" "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD"
+			(property "Description" "TCXO, clipped sine output, 1.7 to 3.6 V, 2.0x1.6 mm SMD; pins 1 and 2 GND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1209,7 +1209,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Crystal Clock Oscillator ECS SMD"
+			(property "ki_keywords" "TCXO Oscillator ECS SMD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1220,7 +1220,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Oscillator*SMD*ECS*2520MV*2.5x2.0mm*"
+			(property "ki_fp_filters" "Crystal*SMD*2016*4Pin*2.0x1.6mm* Oscillator*2.0x1.6mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1231,7 +1231,7 @@
 					)
 				)
 			)
-			(symbol "ECS-2520MV-xxx-xx_0_1"
+			(symbol "ECS-TXO-20CSMV4_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -1257,11 +1257,11 @@
 					)
 				)
 			)
-			(symbol "ECS-2520MV-xxx-xx_1_1"
-				(pin input line
+			(symbol "ECS-TXO-20CSMV4_1_1"
+				(pin power_in line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "Tri-State"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -14437,7 +14437,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BSS138"
+		(property "Value" "DMG2302UK"
 			(at 115.697 36.7721 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14461,7 +14461,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2302UK.pdf"
 			(at 115.57 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14473,7 +14473,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "20V Vds, VGS(th) 1.0 V max, ESD protected gate, N-Channel MOSFET, SOT-23 (1 G, 2 S, 3 D)"
 			(at 110.49 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -14484,7 +14484,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C40912"
+		(property "LCSC" "C460977"
 			(at 110.49 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -14495,7 +14495,7 @@
 				)
 			)
 		)
-		(property "MPN" "BSS138-7-F"
+		(property "MPN" "DMG2302UK-7"
 			(at 110.49 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -14506,7 +14506,7 @@
 				)
 			)
 		)
-		(property "PN" "621-BSS138-7-F"
+		(property "PN" "621-DMG2302UK-7"
 			(at 110.49 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -16533,7 +16533,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BSS138"
+		(property "Value" "DMG2302UK"
 			(at 91.694 71.5123 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16557,7 +16557,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2302UK.pdf"
 			(at 91.44 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -16569,7 +16569,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "20V Vds, VGS(th) 1.0 V max, ESD protected gate, N-Channel MOSFET, SOT-23 (1 G, 2 S, 3 D)"
 			(at 86.36 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -16580,7 +16580,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C40912"
+		(property "LCSC" "C460977"
 			(at 86.36 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -16591,7 +16591,7 @@
 				)
 			)
 		)
-		(property "MPN" "BSS138-7-F"
+		(property "MPN" "DMG2302UK-7"
 			(at 86.36 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -16602,7 +16602,7 @@
 				)
 			)
 		)
-		(property "PN" "621-BSS138-7-F"
+		(property "PN" "621-DMG2302UK-7"
 			(at 86.36 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -18848,7 +18848,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Oscillator:ECS-2520MV-xxx-xx")
+		(lib_id "parts:ECS-TXO-20CSMV4")
 		(at 193.04 142.24 0)
 		(unit 1)
 		(body_style 1)
@@ -18889,7 +18889,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf"
+		(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-TXO-20CSMV4.pdf"
 			(at 188.595 139.065 0)
 			(hide yes)
 			(show_name no)
@@ -18900,7 +18900,7 @@
 				)
 			)
 		)
-		(property "Description" "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD"
+		(property "Description" "TCXO, clipped sine output, 1.7 to 3.6 V, 2.0x1.6 mm SMD; pins 1 and 2 GND"
 			(at 193.04 142.24 0)
 			(hide yes)
 			(show_name no)
