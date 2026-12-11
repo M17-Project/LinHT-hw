@@ -39,6 +39,9 @@ and developers. This repository contains the **hardware design files**.
 * **Modes demonstrated so far:** ✅ FM, ✅ AM (RX), ✅ SSB, ✅ M17 (voice, SMS,
   stream signing), ✅ TETRA (TMO and DMO, voice and SDS), 🧪 FART (IP packet
   network, including 256-QAM)
+* **Remote SDR:** the radio as a [CARI](https://github.com/M17-Project/CARI)
+  2.1 slave, raw I/Q to and from a master on the network (for example a PC over
+  the USB connection)
 
 The full component list, revision history and RF details are on the
 [LinHT wiki page](https://wiki.m17foundation.org/index.php?title=LinHT).
