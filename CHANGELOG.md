@@ -3,9 +3,10 @@
 All notable hardware changes to LinHT are documented in this file. The project
 uses board revisions instead of semantic versioning.
 
-## [Unreleased] - Revision D
+## [Rev D] - 2026-12-01
 
-Current `main`; board date 2026-12-01. Work in progress.
+Tagged `revD`; board date 2026-12-01. Ordered for production on 2026-12-11,
+not tested yet.
 
 ### Changed
 
@@ -95,7 +96,7 @@ power at the low end of the 70 cm band.
 - Validated Linux boot, USB development access, display integration, and the
   initial SDR and DSP architecture.
 
-[Unreleased]: https://github.com/M17-Project/LinHT-hw/compare/revC...HEAD
+[Rev D]: https://github.com/M17-Project/LinHT-hw/releases/tag/revD
 [Rev C]: https://github.com/M17-Project/LinHT-hw/releases/tag/revC
 [Rev B]: https://github.com/M17-Project/LinHT-hw/releases/tag/revB
 [Rev A]: https://github.com/M17-Project/LinHT-hw/releases/tag/revA
