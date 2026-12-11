@@ -11,6 +11,7 @@
 built as a replacement mainboard for the **Retevis C62** radio. A Linux
 System-on-Module runs the UI, DSP and radio control, and a direct-IQ RF front-end
 gives true all-mode operation. There is no FPGA in the signal path.
+The device receives from 356 to 512 MHz and transmits from 420 to 450 MHz.
 
 It is the successor of the OpenHT project, developed by the
 [**M17 community**](https://m17project.org) for radio amateurs, SDR experimenters
